@@ -1,14 +1,14 @@
-# ☁️ Infrastructure as Code with Terraform - AWS
+#  Infrastructure as Code with Terraform - AWS
 
 ![Terraform](https://img.shields.io/badge/Terraform-v1.5+-623CE4?style=for-the-badge&logo=terraform&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-Cloud-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)
 
-## 📖 Overview
+##  Overview
 
 This project demonstrates a foundational **Infrastructure as Code (IaC)** implementation using **Terraform** on AWS. It provisions a secure network architecture and a web server, while employing best practices for state management using a remote backend with S3 and DynamoDB for state locking.
 
-## 🏗️ Architecture
+##  Architecture
 
 The deployment creates the following AWS resources:
 
@@ -19,21 +19,7 @@ The deployment creates the following AWS resources:
 - **EC2 Instance**: `t3.micro` instance launching an Apache Web Server.
 - **Remote Backend**: S3 Bucket for state storage and DynamoDB table for state locking.
 
-```mermaid
-graph TD
-    Client([Client]) --> IGW[Internet Gateway]
-    subgraph VPC
-        IGW --> RT[Route Table]
-        subgraph Public_Subnet
-            RT --> SG[Security Group]
-            SG --> EC2[EC2 Web Server]
-        end
-    end
-    Terraform[Terraform CLI] -->|State| S3[(S3 Bucket)]
-    Terraform -->|Locking| DDB[(DynamoDB Table)]
-```
-
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
@@ -79,7 +65,7 @@ graph TD
     terraform destroy -auto-approve
     ```
 
-## 📸 Screenshots & Evidence
+##  Screenshots & Evidence
 
 Here is the evidence of the successful deployment and configuration.
 
@@ -103,7 +89,7 @@ Here is the evidence of the successful deployment and configuration.
 
 _(Note: The S3 bucket and DynamoDB table may remain (or error on delete) during `destroy` to preserve state history, which is expected behavior)._
 
-## 🛠️ Advanced: Backend Recovery
+##  Advanced: Backend Recovery
 
 If you encounter issues with the backend (e.g., deleted lock table), a recovery script is provided:
 
@@ -113,7 +99,7 @@ If you encounter issues with the backend (e.g., deleted lock table), a recovery 
 
 This script automates the reconstruction of backend resources and re-migrates the state.
 
-## 📂 Project Structure
+##  Project Structure
 
 ```text
 .
@@ -128,4 +114,5 @@ This script automates the reconstruction of backend resources and re-migrates th
 
 ---
 
-_Created by Valens_
+_Valens Niyonkuru_
+

@@ -26,7 +26,7 @@ resource "aws_vpc" "main" {
   }
 }
 
-# Public Subnet
+# Public Subnet to be access on the internet
 resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.main.id
   cidr_block              = var.public_subnet_cidr

@@ -1,4 +1,4 @@
-# Data source for latest Amazon Linux 2023 AMI
+# Data source for latest Amazon Linux 2023 AMI new change pages
 data "aws_ami" "amazon_linux_2023" {
   most_recent = true
   owners      = ["amazon"]
@@ -26,7 +26,7 @@ resource "aws_vpc" "main" {
   }
 }
 
-# Public Subnet
+# Public Subnet to be access on the internet
 resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.main.id
   cidr_block              = var.public_subnet_cidr
